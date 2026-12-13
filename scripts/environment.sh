@@ -10,11 +10,23 @@ fi
 report_dir="${1:-reports/environment}"
 mkdir -p "$report_dir"
 
-status=0
 commands=(
   pwd 'uname -sm' 'cc --version' 'clang --version' 'cmake --version' 'ctest --version' 'getconf PAGE_SIZE' 
-  sw_vers 'xcrun --show-sdk-path'
 )
+case "$(uname -s)" in
+  Darwin)
+    commands+=(sw_vers 'xcrun --show-sdk-path')
+    ;;
+  Linux)
+    commands+=('cat /etc/os-release')
+    ;;
+  *)
+    printf 'Unsupported operating system: %s\n' "$(uname -s)" >&2
+    exit 1
+    ;;
+esac
+
+status=0
 {
 	for command in "${commands[@]}"; do
     printf '$ %s\n' "$command"
