@@ -1,0 +1,14 @@
+# IDE
+.idea/
+cmake-build-*/
+
+# Build artifacts
+build/
+
+# macOS
+.DS_Store
+
+# Generated reports
+reports/environment/
+reports/validation/
+reports/benchmarks/raw/
