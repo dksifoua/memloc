@@ -1,3 +1,3 @@
-# memloc
+# MemLoc
 
-A production ready memory allocator written in c23
+A production ready memory allocator written in c23.

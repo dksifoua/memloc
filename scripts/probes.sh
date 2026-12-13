@@ -2,19 +2,20 @@
 
 set -euo pipefail
 
-if [[ $# -gt 1 ]]; then
-	printf 'Usage: %s [report-directory]\n' "$0" >&2
+if [[ $# -gt 2 ]]; then
+	printf 'Usage: %s [preset] [report-directory]\n' "$0" >&2
 	exit 2
 fi
 
-report_dir="${1:-reports/environment}"
+preset="${1:-debug}"
+report_dir="${2:-reports/environment}"
 mkdir -p "$report_dir"
 
 status=0
 {
 	for probe in language checked; do
-		printf '$ ./build/probes/%s\n' "$probe"
-		if ./build/probes/"$probe"; then
+		printf '$ ./build/%s/probes/%s\n' "$preset" "$probe"
+		if ./build/"$preset"/probes/"$probe"; then
 			code=0
 		else
 			code=$?

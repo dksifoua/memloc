@@ -1,13 +1,27 @@
+.PHONY: build configure probe/build probe/report test
+
+PRESET ?= debug
+
 REPORT_DIR := reports/environment
 
-.PHONY: configure probes/build probes/run probes/report
+clean:
+	rm -rf build/
 
 configure:
-	cmake -S . -B build
+	cmake --preset $(PRESET)
 
-probes/build: configure
-	cmake --build build --target checked language
+probe/build: configure
+	cmake --build --preset $(PRESET) --target checked language
 
-probes/report: probes/build
+probe/report: probe/build
 	bash scripts/environment.sh "$(REPORT_DIR)"
-	bash scripts/probes.sh "$(REPORT_DIR)"
+	bash scripts/probes.sh "$(PRESET)" "$(REPORT_DIR)"
+
+build: configure
+	cmake --build --preset $(PRESET)
+
+test: build
+	ctest --preset $(PRESET)
+
+workflow:
+	cmake --workflow --preset $(PRESET)

@@ -1,0 +1,7 @@
+#ifndef MEMLOC_VERSION_H
+#define MEMLOC_VERSION_H
+
+#define MEMLOC_VERSION "@PROJECT_VERSION@"
+
+#endif
+
