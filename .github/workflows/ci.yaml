@@ -1,0 +1,23 @@
+name: CI
+on:
+  - push
+  - pull_request
+
+jobs:
+  build:
+    strategy: 
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+        preset: [debug, release]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jwlawson/actions-setup-cmake@v2.2.0
+        with:
+          github-api-token: ${{ secrets.GITHUB_TOKEN }}
+          cmake-version: 4.5.1
+      - name: probe
+        run: make probe/report PRESET=${{ matrix.preset }} REPORT_DIR=reports/environment/${{ matrix.os }}
+      - name: workflow
+        run: make workflow PRESET=${{ matrix.preset }}
