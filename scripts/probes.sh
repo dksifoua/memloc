@@ -8,7 +8,7 @@ if [[ $# -gt 2 ]]; then
 fi
 
 preset="${1:-debug}"
-report_dir="${2:-reports/environment}"
+report_dir="${2:-reports}"/environment
 mkdir -p "$report_dir"
 
 status=0

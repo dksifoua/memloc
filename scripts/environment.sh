@@ -7,7 +7,7 @@ if [[ $# -gt 1 ]]; then
 	exit 2
 fi
 
-report_dir="${1:-reports/environment}"
+report_dir="${1:-reports}"/environment
 mkdir -p "$report_dir"
 
 commands=(
