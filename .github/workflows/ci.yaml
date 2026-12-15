@@ -17,7 +17,13 @@ jobs:
         with:
           github-api-token: ${{ secrets.GITHUB_TOKEN }}
           cmake-version: 4.5.1
-      - name: probe
-        run: make probe/report PRESET=${{ matrix.preset }} REPORT_DIR=reports/${{ matrix.os }}
+      - name: report
+        run: |
+          make report/environment PRESET=${{ matrix.preset }} REPORT_DIR=reports/${{ matrix.os }}
+          make report/validation PRESET=${{ matrix.preset }} REPORT_DIR=reports/${{ matrix.os }}
+      - uses: actions/upload-artifact@v7
+        with:
+          name: reports_${{ matrix.preset }}_${{ matrix.os }}
+          path: reports/
       - name: workflow
         run: make workflow PRESET=${{ matrix.preset }}

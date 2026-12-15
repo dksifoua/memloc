@@ -1,11 +1,11 @@
 add_executable(language)
-target_compile_options(language PRIVATE -Wall -Wextra -Werror -Wpedantic)
 target_sources(language PRIVATE language.c)
+target_link_libraries(language PRIVATE MemLoc::warnings)
 
 add_executable(checked)
-target_compile_options(checked PRIVATE -Wall -Wextra -Werror -Wpedantic)
 target_sources(checked PRIVATE checked.c)
+target_link_libraries(checked PRIVATE MemLoc::warnings)
 
 add_executable(layout)
-target_compile_options(layout PRIVATE -Wall -Wextra -Werror -Wpedantic)
 target_sources(layout PRIVATE layout.c)
+target_link_libraries(layout PRIVATE MemLoc::warnings)

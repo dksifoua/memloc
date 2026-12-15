@@ -21,18 +21,33 @@ endif()
 
 configure_file(version.h.in ${CMAKE_CURRENT_BINARY_DIR}/version.h @ONLY)
 
+add_library(memloc_warnings INTERFACE)
+add_library(MemLoc::warnings ALIAS memloc_warnings)
+target_compile_options(memloc_warnings INTERFACE -Wall -Wextra -Werror -Wpedantic -Wconversion -Wshadow)
+
+add_library(memloc_internal INTERFACE)
+add_library(MemLoc::internal ALIAS memloc_internal)
+target_sources(memloc_internal
+    INTERFACE
+        FILE_SET memloc_internal_headers
+        TYPE HEADERS
+        BASE_DIRS src
+        FILES
+            src/internal/checked.h
+)
+
 add_library(memloc STATIC)
 add_library(MemLoc::memloc ALIAS memloc)
-target_compile_options(memloc PRIVATE -Wall -Wextra -Werror -Wpedantic)
+target_include_directories(memloc PRIVATE ${CMAKE_CURRENT_BINARY_DIR})
+target_link_libraries(memloc PRIVATE MemLoc::internal MemLoc::warnings)
 target_sources(memloc
     PRIVATE
         src/version.c
 
     PUBLIC
-    FILE_SET memloc_headers
-    TYPE HEADERS
-    BASE_DIRS include
-    FILES
-        include/memloc/memloc.h
+        FILE_SET memloc_headers
+        TYPE HEADERS
+        BASE_DIRS include
+        FILES
+            include/memloc/memloc.h
 )
-target_include_directories(memloc PRIVATE ${CMAKE_CURRENT_BINARY_DIR})

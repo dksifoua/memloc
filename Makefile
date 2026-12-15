@@ -1,4 +1,4 @@
-.PHONY: build configure probe/build probe/report test
+.PHONY: ci clean configure build report/environment report/validation test workflow
 .DEFAULT_GOAL := ci
 
 PRESET ?= debug
@@ -13,16 +13,16 @@ clean:
 configure:
 	cmake --preset $(PRESET)
 
-probe/build: configure
-	cmake --build --preset $(PRESET) --target checked language layout
-
-probe/report: probe/build
-	bash scripts/environment.sh "$(REPORT_DIR)"
-	bash scripts/probes.sh "$(PRESET)" "$(REPORT_DIR)"
-	bash scripts/layout.sh "$(PRESET)" "$(REPORT_DIR)"
-
 build: configure
 	cmake --build --preset $(PRESET)
+
+report/environment: build
+	bash scripts/environment.sh "$(REPORT_DIR)"
+	bash scripts/probes.sh "$(PRESET)" "$(REPORT_DIR)"
+
+report/validation: build
+	bash scripts/object-representation.sh "$(PRESET)" "$(REPORT_DIR)"
+	bash scripts/checked-arithmetic.sh "$(PRESET)" "$(REPORT_DIR)"
 
 test: build
 	ctest --preset $(PRESET)

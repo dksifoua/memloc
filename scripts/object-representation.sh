@@ -21,7 +21,7 @@ status=0
   fi
   printf 'Exit code: %s\n\n' "$code"
   if [[ "$code" -ne 0 ]]; then status=1; fi
-} > "$report_dir/layout.txt" 2>&1
+} > "$report_dir/$preset.txt" 2>&1
 
-cat "$report_dir/layout.txt"
+cat "$report_dir/$preset.txt"
 exit "$status"
