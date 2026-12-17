@@ -33,6 +33,7 @@ target_sources(memloc_internal
         TYPE HEADERS
         BASE_DIRS src
         FILES
+            src/internal/alignment.h
             src/internal/checked.h
 )
 

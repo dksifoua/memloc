@@ -31,6 +31,7 @@ BreakConstructorInitializers: AfterColon
 BreakConstructorInitializersBeforeComma: false
 ColumnLimit: 120
 ConstructorInitializerAllOnOneLineOrOnePerLine: false
+Cpp11BracedListStyle: false
 IncludeBlocks: Regroup
 SortIncludes:
   Enabled: true
@@ -51,6 +52,7 @@ MacroBlockEnd: ''
 MaxEmptyLinesToKeep: 2
 NamespaceIndentation: All
 PointerAlignment: Right
+SpaceAfterCStyleCast: true
 SpaceInEmptyParentheses: false
 SpacesInAngles: false
 SpacesInConditionalStatement: false

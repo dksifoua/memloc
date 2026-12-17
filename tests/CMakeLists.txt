@@ -24,3 +24,12 @@ add_test(
     NAME memloc.checked_arithmetic
     COMMAND memloc_checked_arithmetic
 )
+
+add_executable(memloc_alignment)
+target_link_libraries(memloc_alignment PRIVATE MemLoc::memloc)
+target_link_libraries(memloc_alignment PRIVATE MemLoc::internal MemLoc::warnings)
+target_sources(memloc_alignment PRIVATE alignment.c)
+add_test(
+    NAME memloc.alignment
+    COMMAND memloc_alignment
+)
